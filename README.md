@@ -1,10 +1,10 @@
+[**简体中文**](https://github.com/chengshu228/Fault_Inverse_CNN/blob/main/README.md)　|　[English](https://github.com/chengshu228/Fault_Inverse_CNN/blob/main/README.en.md)
+
 # 从地表三分量位移场反演断层参数
 
 **输入一张 51 × 51 的观测网格，每个点包含三个位移分量，输出 9 个连续参数。** 项目把断层正演得到的位移场作为训练样本，比较卷积神经网络与全连接网络的反演方法。
 
-[正演样本说明](code_station/说明.md) · [CNN 反演](main_CNN.py) · [BP 网络](main_BP.py) · [示例 CSV](x_new.csv) · [English guide](#english-guide) · [研究介绍](https://chengshu228.github.io/projects/fault/) · [Project overview](https://chengshu228.github.io/en/projects/fault/)
-
-*Fault-parameter inversion from simulated three-component surface displacements. The repository covers sample preparation, neural regression and exploratory model variants.*
+[正演样本说明](code_station/说明.md) · [CNN 反演](main_CNN.py) · [BP 网络](main_BP.py) · [示例 CSV](x_new.csv) · [研究介绍](https://chengshu228.github.io/projects/fault/)
 
 ## 一组训练样本怎样产生
 
@@ -19,9 +19,9 @@
 
 [其他实验](others/)和 [GAN](GAN/) 可作为扩展阅读。根目录的 `predict.py` 是独立的数字图像示例，断层反演请从 `main_CNN.py` 阅读。
 
-## English guide
+## 检查示例文件
 
-Check the supplied CSV from the repository root with Python 3.
+在仓库根目录执行以下命令，对照实际行列数和完整网格所需点数。
 
 ```bash
 python3 - <<'PY'
@@ -32,6 +32,4 @@ print(len(rows), sorted({len(row) for row in rows}), 51 * 51)
 PY
 ```
 
-The output is `82 [5] 2601`. This sample illustrates a five-column layout. The [CNN](main_CNN.py) expects 2,601 ordered stations per grid and uses the last three columns as displacement components.
-
-To prepare training data, follow the [EDCMP notes](code_station/说明.md), preserve station ordering when merging outputs, and pair each grid with its nine target parameters. Supply `inputdata_mean.pkl` and `outputdata_mean.pkl` and update the local paths. The external forward solver and full training pairs must be obtained separately.
+预期输出为 `82 [5] 2601`。
